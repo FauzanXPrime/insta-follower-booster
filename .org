@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insta Followers Booster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      width: 100vw;
+      background-color: #000;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+    .container {
+      padding: 30px 20px;
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      margin: 60px auto;
+      backdrop-filter: blur(15px);
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    p {
+      margin-top: 0;
+      font-size: 16px;
+      color: #ffdbec;
+    }
+    input, select, button {
+      margin: 14px 0;
+      padding: 14px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input, select {
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+    }
+    button {
+      background: linear-gradient(90deg, #e1306c, #ff69b4);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .share-btn {
+      background-color: #25D366;
+    }
+    #status {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .hidden {
+      display: none;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: #eee;
+      margin-top: 30px;
+    }
+    .profile-pic {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: url('https://i.imgur.com/k9aV55p.png') no-repeat center/cover;
+      margin: auto;
+      margin-bottom: 10px;
+      border: 2px solid #fff;
+    }
+    .coins-box {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 15px auto;
+      width: fit-content;
+      font-weight: bold;
+      color: gold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .animate {
+      animation: pulse 0.8s ease;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="profile-pic"></div>
+    <h1>Insta Followers Booster</h1>
+    <p>🚀 Get 100 Followers after 2 shares or story post!</p>
+    <div class="coins-box">💰 Coins: <span id="coins">100</span></div>
+    <input type="text" id="username" placeholder="Enter your Instagram username">
+    <select id="followers">
+      <option value="100">100 Followers</option>
+      <option value="500">500 Followers</option>
+      <option value="1000">1000 Followers</option>
+    </select>
+    <button onclick="startBoost()">Boost Followers</button>
+    <div id="status"></div>
+    <button class="share-btn hidden" onclick="shareNow()" id="shareBtn">📤 Share on WhatsApp</button>
+    <button class="share-btn hidden" onclick="shareInstaStory()" id="storyBtn">📸 Post Story on Instagram</button>
+    <button class="share-btn" onclick="openInstaShare()">📲 Share on Instagram</button>
+    <div class="footer-note">Note: Followers update in 24–48 hours*</div>
+  </div>
+  <script>
+    let shareCount = 0;
+    let coins = 100;
+
+    function updateCoins(amount) {
+      coins += amount;
+      document.getElementById("coins").innerText = coins;
+      document.querySelector(".coins-box").classList.add("animate");
+      setTimeout(() => {
+        document.querySelector(".coins-box").classList.remove("animate");
+      }, 1000);
+    }
+
+    function startBoost() {
+      const user = document.getElementById("username").value;
+      const followers = document.getElementById("followers").value;
+      const status = document.getElementById("status");
+      if (!user) {
+        alert("Please enter your Instagram username");
+        return;
+      }
+      status.innerText = `Preparing to boost @${user} with ${followers} followers...`;
+      document.getElementById("shareBtn").classList.remove("hidden");
+      document.getElementById("storyBtn").classList.remove("hidden");
+    }
+
+    function shareNow() {
+      shareCount++;
+      const followers = document.getElementById("followers").value;
+      if (shareCount >= 2) {
+        document.getElementById("status").innerText = `✅ Success! ${followers} followers added to your account.`;
+        document.getElementById("shareBtn").innerText = "Done ✅";
+        document.getElementById("shareBtn").disabled = true;
+        updateCoins(500);
+      } else {
+        let shareText = `Mujhe FREE Instagram followers mil rahe hain 🔥 Aap bhi le lo! Just 2 shares = 100 followers 💯\n\nTry karo: https://yourwebsite.com`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+        document.getElementById("status").innerText = `✅ Shared ${shareCount}/2. Do one more share to unlock your followers!`;
+      }
+    }
+
+    function openInstaShare() {
+      alert("Instagram pe direct share link open karna allowed nahi hai. Aap manually story post karo aur niche wale button se confirm karo.");
+    }
+
+    function shareInstaStory() {
+      updateCoins(100);
+      document.getElementById("status").innerText = "✅ Instagram story posted! You've earned 100 coins.";
+    }
+  </script>
+</body>
+</html>
